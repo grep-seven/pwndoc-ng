@@ -7,6 +7,9 @@
             "server": "mongo-pwndoc-ng",
             "port": "27017"
         },
+        "login": {
+            "provider": "disabled"
+        },
         "apidoc": true
     },
     "prod": {
@@ -17,6 +20,15 @@
             "server": "mongo-pwndoc-ng",
             "port": "27017"
         },
+        "login": {
+            "provider": "disabled",
+            "issuer": "https://exemple.com",
+            "authorizationURL": "https://exemple.com/as/authorization.oauth2",
+            "tokenURL": "https://exemple.com/as/token.oauth2",
+            "userInfoURL": "https://exemple.com/idp/userinfo.openid",
+            "callbackURL": "https://myserverIP/api/sso",
+            "scope": "openid profile"
+        },
         "apidoc": false
     },
     "test": {
@@ -26,6 +38,9 @@
             "name": "pwndoc",
             "server": "127.0.0.1",
             "port": "27017"
+        },
+        "login": {
+            "provider": "disabled"
         },
         "apidoc": true
     }

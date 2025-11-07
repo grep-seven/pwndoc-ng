@@ -12,6 +12,9 @@ var io = require('socket.io')(https, {
 var bodyParser = require('body-parser');
 var cookieParser = require('cookie-parser')
 var utils = require('./lib/utils');
+var passport = require('passport');
+var session = require('express-session');
+var random = require('crypto').randomBytes(32).toString('hex');
 
 
 const swaggerUi = require('swagger-ui-express');
@@ -49,6 +52,19 @@ require('./models/custom-section');
 require('./models/custom-field');
 require('./models/image');
 require('./models/settings');
+
+var isSSO = require('./models/user').isSSO;
+if (isSSO) {
+  // Authentication configuration
+  app.use(session({
+    resave: false,
+    saveUninitialized: true,
+    secret: random
+  }));
+  // Middleware for SSO
+  app.use(passport.initialize());
+  app.use(passport.session());
+}
 
 // Socket IO configuration
 io.on('connection', (socket) => {
@@ -116,6 +132,7 @@ require('./routes/vulnerability')(app);
 require('./routes/data')(app);
 require('./routes/image')(app);
 require('./routes/settings')(app);
+require('./routes/sso')(app);
 
 const { cronJobs } = require('./lib/cron');
 cronJobs();

@@ -2,6 +2,7 @@ import { boot } from 'quasar/wrappers'
 import axios from 'axios'
 import User from '@/services/user'
 import Router from '../router'
+import {isSSO} from '../config/config.json'
 
 const api = axios.create({
   baseURL: `${window.location.origin}/api`
@@ -9,6 +10,19 @@ const api = axios.create({
 
 let refreshPending = false
 let requestsQueue = []
+
+var route1 = "";
+var route2 = "";
+
+
+if (isSSO) {
+  route1 = '/sso';
+  route2 = '/sso';
+}
+else {
+  route1 = '/users/refreshtoken'
+  route2 = '/login'
+}
 
 // Redirect to login if response is 401 (Unauthenticated)
 api.interceptors.response.use(
@@ -55,13 +69,13 @@ api.interceptors.response.use(
     if (error.response.status === 401) {
       if (!refreshPending) {
         refreshPending = true
-        return api.get('/users/refreshtoken')
+        return api.get(route1)
           .then(() => {
             requestsQueue.forEach(e => e())
             requestsQueue = []
           })
           .catch(err => {
-            Router.push('/login')
+            Router.push(route2)
             return Promise.reject(err)
           })
           .finally(() => {
