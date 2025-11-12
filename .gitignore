@@ -11,7 +11,7 @@ report-templates
 custom-generator.js
 dist
 # Configuration files
-config.json
+# config.json
 report.json
 roles.json
 app-settings.json
